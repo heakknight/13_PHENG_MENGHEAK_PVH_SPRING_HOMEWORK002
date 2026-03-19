@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface InstructorService {
 
-    List<Instructor> getAllIInstructors(Integer page, Integer size);
+    List<Instructor> getAllInstructors(Integer page, Integer size);
 
     Instructor getInstructorById(Long instructorId);
 

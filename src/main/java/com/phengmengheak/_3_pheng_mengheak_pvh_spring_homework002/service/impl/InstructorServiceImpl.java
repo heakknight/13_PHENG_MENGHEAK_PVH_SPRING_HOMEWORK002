@@ -17,7 +17,7 @@ public class InstructorServiceImpl implements InstructorService {
     }
 
     @Override
-    public List<Instructor> getAllIInstructors(Integer page, Integer size) {
+    public List<Instructor> getAllInstructors(Integer page, Integer size) {
         Integer offset = (page - 1) * size;
         return instructorRepository.getAllInstructors(offset, size);
     }

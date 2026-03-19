@@ -24,8 +24,8 @@ public class InstructorController {
     @Operation(summary = "Gel all instructors")
     @GetMapping
     public ResponseEntity<ApiResponse<List<Instructor>>> getAllInstructors(@RequestParam(defaultValue = "1") Integer page,@RequestParam(defaultValue = "10") Integer size){
-        List<Instructor> instructors = instructorService.getAllIInstructors(page,size);
-        ApiResponse<List<Instructor>> apiResponse = ApiResponse.<List<Instructor>>builder().success(true).status(HttpStatus.OK).message("Instructors fetched successfully!").payload(instructors).timestamp(Instant.now()).build();
+        List<Instructor> instructors = instructorService.getAllInstructors(page,size);
+        ApiResponse<List<Instructor>> apiResponse = ApiResponse.<List<Instructor>>builder().success(true).status(HttpStatus.OK.value()).message("Instructors fetched successfully!").payload(instructors).timestamp(Instant.now()).build();
         return ResponseEntity.status(HttpStatus.OK).body(apiResponse);
     }
 
@@ -35,9 +35,9 @@ public class InstructorController {
         Instructor instructor = instructorService.getInstructorById(instructorId);
         ApiResponse<Instructor> response;
         if(instructor != null){
-            response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.OK).message("Instructor fetched successfully!").payload(instructor).timestamp(Instant.now()).build();
+            response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.OK.value()).message("Instructor fetched successfully!").payload(instructor).timestamp(Instant.now()).build();
         }else{
-            response = ApiResponse.<Instructor>builder().success(false).status(HttpStatus.NOT_FOUND).message("Instructor NOT FOUND!").payload(null).timestamp(Instant.now()).build();
+            response = ApiResponse.<Instructor>builder().success(false).status(HttpStatus.NOT_FOUND.value()).message("Instructor NOT FOUND!").payload(null).timestamp(Instant.now()).build();
         }
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
@@ -46,7 +46,7 @@ public class InstructorController {
     @PostMapping
     public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorRequest instructorRequest){
         Instructor instructor = instructorService.createInstructor(instructorRequest);
-        ApiResponse<Instructor> response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.CREATED).message("Instructor created successfully!").payload(instructor).timestamp(Instant.now()).build();
+        ApiResponse<Instructor> response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.CREATED.value()).message("Instructor created successfully!").payload(instructor).timestamp(Instant.now()).build();
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
@@ -57,9 +57,9 @@ public class InstructorController {
         Instructor instructor = instructorService.updateStudentById(instructorId,instructorRequest);
         ApiResponse<Instructor> response;
         if(instructor != null){
-            response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.OK).message("Instructor updated successfully!").payload(instructor).timestamp(Instant.now()).build();
+            response = ApiResponse.<Instructor>builder().success(true).status(HttpStatus.OK.value()).message("Instructor updated successfully!").payload(instructor).timestamp(Instant.now()).build();
         } else {
-            response = ApiResponse.<Instructor>builder().success(false).status(HttpStatus.NOT_FOUND).message("Instructor NOT FOUND!").payload(null).timestamp(Instant.now()).build();
+            response = ApiResponse.<Instructor>builder().success(false).status(HttpStatus.NOT_FOUND.value()).message("Instructor NOT FOUND!").payload(null).timestamp(Instant.now()).build();
         }
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
@@ -69,9 +69,9 @@ public class InstructorController {
         Boolean instructor = instructorService.deleteInstructorById(instructorId);
         ApiResponse<String> response;
         if(instructor){
-            response = ApiResponse.<String>builder().success(true).status(HttpStatus.OK).message("Instructor deleted successfully!").payload(null).timestamp(Instant.now()).build();
+            response = ApiResponse.<String>builder().success(true).status(HttpStatus.OK.value()).message("Instructor deleted successfully!").payload(null).timestamp(Instant.now()).build();
         } else{
-            response = ApiResponse.<String>builder().success(true).status(HttpStatus.NOT_FOUND).message("No instructors found with the given ID!").payload(null).timestamp(Instant.now()).build();
+            response = ApiResponse.<String>builder().success(true).status(HttpStatus.NOT_FOUND.value()).message("No instructors found with the given ID!").payload(null).timestamp(Instant.now()).build();
         }
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
