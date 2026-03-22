@@ -63,6 +63,7 @@ public class InstructorController {
         }
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
+
     @Operation(summary = "Delete instructor by ID")
     @DeleteMapping("/{instructor-id}")
     public ResponseEntity<ApiResponse<String>> deleteInstructorById(@PathVariable("instructor-id") Long instructorId){

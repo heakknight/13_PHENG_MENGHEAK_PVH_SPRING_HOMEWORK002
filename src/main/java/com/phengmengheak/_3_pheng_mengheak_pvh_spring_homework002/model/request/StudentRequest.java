@@ -11,8 +11,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class StudentRequest {
-    private String student_name;
+    private String studentName;
     private String email;
-    private String phone_number;
-    private List<Course> courses;
+    private String phoneNumber;
+    private List<Long> courses;
 }
